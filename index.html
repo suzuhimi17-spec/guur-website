@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ГҮҮР — Солонгосоос Монгол руу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1A2E;
+    --panel:#16233D;
+    --gold:#D4A24C;
+    --gold-soft:#E9C685;
+    --red:#C43D3D;
+    --green:#4E9A6A;
+    --ivory:#F3EFE4;
+    --muted:#93A0BC;
+    --line: rgba(243,239,228,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; margin:0; font-weight:600; }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em; }
+  .wrap{ max-width:1040px; margin:0 auto; padding:0 28px; }
+
+  header{ padding:26px 0 0 0; border-bottom:1px solid var(--line); }
+  .headerRow{ display:flex; align-items:center; justify-content:space-between; padding-bottom:22px; }
+  .logo{ display:flex; align-items:baseline; gap:10px; }
+  .logo .mark{ font-family:'Fraunces', serif; font-size:26px; font-weight:700; color:var(--gold-soft); }
+  .logo .sub{ font-size:12.5px; color:var(--muted); font-family:'IBM Plex Mono', monospace; }
+
+  .hero{ padding:56px 0 40px 0; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+  .eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--gold); display:inline-block; }
+  .hero h1{ font-size:38px; line-height:1.15; color:var(--ivory); max-width:480px; }
+  .hero h1 em{ font-style:italic; color:var(--gold-soft); }
+  .hero p.lead{ margin-top:16px; color:var(--muted); font-size:15.5px; max-width:440px; }
+
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px; }
+  .card h3{ font-size:18px; color:var(--ivory); margin-bottom:4px; }
+  .card .hint{ font-size:12.5px; color:var(--muted); margin-bottom:18px; }
+  label{ display:block; font-size:12px; color:var(--muted); margin-bottom:6px; font-family:'IBM Plex Mono', monospace; }
+  input[type=text], input[type=number], input[type=tel]{
+    width:100%; background:var(--ink); border:1px solid var(--line); border-radius:8px;
+    padding:11px 13px; color:var(--ivory); font-size:14px; font-family:'IBM Plex Sans', sans-serif;
+    outline:none; transition:border-color .2s;
+  }
+  input:focus{ border-color:var(--gold); }
+  input::placeholder{ color:#5C6A85; }
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .field{ margin-bottom:14px; }
+  button.primary{
+    width:100%; margin-top:4px; background:var(--gold); color:#1A140A; border:none; border-radius:8px;
+    padding:13px 16px; font-size:14.5px; font-weight:600; font-family:'IBM Plex Sans', sans-serif;
+    cursor:pointer; transition:background .2s, transform .15s;
+  }
+  button.primary:hover{ background:var(--gold-soft); }
+  button.primary:disabled{ opacity:0.6; cursor:wait; }
+  button.primary:focus-visible{ outline:2px solid var(--ivory); outline-offset:2px; }
+
+  .quote{ margin-top:18px; border-top:1px dashed var(--line); padding-top:16px; display:none; }
+  .quote.show{ display:block; animation:fadeUp .4s ease; }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:translateY(0);} }
+  .qrow{ display:flex; justify-content:space-between; font-size:13px; color:var(--muted); padding:5px 0; }
+  .qrow.total{ color:var(--ivory); font-weight:600; border-top:1px solid var(--line); margin-top:6px; padding-top:11px; font-size:14.5px; }
+  .qrow .mono{ color:var(--ivory); }
+
+  .divider{ border-top:1px dashed var(--line); margin:18px 0; }
+
+  .status{ margin-top:14px; font-size:13px; padding:10px 12px; border-radius:8px; display:none; }
+  .status.ok{ display:block; background:rgba(78,154,106,0.12); border:1px solid rgba(78,154,106,0.35); color:#9FD8B4; }
+  .status.err{ display:block; background:rgba(196,61,61,0.12); border:1px solid rgba(196,61,61,0.35); color:#E9A7A7; }
+
+  footer{ padding:30px 0 40px; border-top:1px solid var(--line); display:flex; justify-content:space-between; color:var(--muted); font-size:12.5px; margin-top:20px; }
+
+  @media (max-width:760px){
+    .hero{ grid-template-columns:1fr; gap:32px; padding-top:30px; }
+    .hero h1{ font-size:29px; }
+    .row2{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="headerRow">
+      <div class="logo">
+        <span class="mark">ГҮҮР</span>
+        <span class="sub">KR → MN</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Захиалгын маягт</div>
+      <h1>Coupang дээр олсон бараагаа <em>өөрөө буулгаад</em>, бидэнд илгээ.</h1>
+      <p class="lead">Барааны холбоос болон харсан үнээ бичээд илгээхэд, бид үнийн санал тооцоод, Улаанбаатар хүртэл хүргэнэ.</p>
+    </div>
+
+    <div class="card">
+      <h3>Захиалга өгөх</h3>
+      <div class="hint">Coupang дээрх барааны холбоос болон дэлгүүрт харагдаж буй үнийг оруулна уу</div>
+
+      <form id="orderForm">
+        <div class="field">
+          <label for="prodUrl">Барааны холбоос</label>
+          <input type="text" id="prodUrl" required placeholder="https://www.coupang.com/vp/products/...">
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="qty">Тоо ширхэг</label>
+            <input type="number" id="qty" value="1" min="1" required>
+          </div>
+          <div class="field">
+            <label for="price">Дэлгүүрт харагдах үнэ (₩)</label>
+            <input type="number" id="price" placeholder="жишээ: 38000" step="1000" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="name">Нэр</label>
+          <input type="text" id="name" required placeholder="Таны нэр">
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="phone">Утасны дугаар</label>
+            <input type="tel" id="phone" required placeholder="9911XXXX">
+          </div>
+          <div class="field">
+            <label for="address">Хаяг (дүүрэг, хороо)</label>
+            <input type="text" id="address" required placeholder="Улаанбаатар, ...">
+          </div>
+        </div>
+
+        <button type="button" class="primary" onclick="getQuote()">Үнийн санал харах</button>
+
+        <div class="quote" id="quoteBox">
+          <div class="qrow"><span>Барааны үнэ</span><span class="mono" id="qBase">₩0</span></div>
+          <div class="qrow"><span>Захиалгын хураамж (8%)</span><span class="mono" id="qFee">₩0</span></div>
+          <div class="qrow"><span>Дотоод хүргэлт (KR)</span><span class="mono" id="qLocal">₩0</span></div>
+          <div class="qrow"><span>Улаанбаатар хүртэл тээвэр</span><span class="mono" id="qShip">₩0</span></div>
+          <div class="qrow total"><span>Нийт (₮, ойролцоогоор)</span><span class="mono" id="qTotal">₮0</span></div>
+
+          <div class="divider"></div>
+          <button type="submit" class="primary" id="submitBtn">Захиалга илгээх</button>
+        </div>
+      </form>
+
+      <div class="status" id="statusOk">Захиалга амжилттай илгээгдлээ. Бид тантай удахгүй холбогдоно.</div>
+      <div class="status" id="statusErr">Илгээхэд алдаа гарлаа. Дахин оролдоно уу, эсвэл Facebook page-руу шууд бичнэ үү.</div>
+    </div>
+  </section>
+
+  <footer>
+    <span>ГҮҮР — жишээ загвар, туршилтын хувилбар</span>
+    <span>2026</span>
+  </footer>
+</div>
+
+<script>
+/*
+  ЧУХАЛ: доорх SCRIPT_URL-г өөрийн Google Apps Script-ийн
+  "Web App" URL-ээр солино уу. Хийх заавар хамт өгсөн зааврын
+  дагуу Google Sheet-ээ Apps Script-тэй холбож, deploy хийсний
+  дараа гарч ирэх URL-г энд буулгана.
+*/
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWGxtMxZiCuMVwyO6ms9kWVBbUq_nSaCcMg4Ye6y0JJYDyslYd0cm9wMTboWoJS9cozg/exec";
+
+let lastQuote = null;
+
+function getQuote(){
+  const price = parseFloat(document.getElementById('price').value) || 0;
+  const qty = parseInt(document.getElementById('qty').value) || 1;
+  if(price <= 0){
+    alert("Үнээ зөв оруулна уу.");
+    return;
+  }
+  const base = price * qty;
+  const fee = Math.round(base * 0.08);
+  const local = 3000;
+  const ship = 9500 + (qty > 1 ? (qty-1) * 2500 : 0);
+  const totalKRW = base + fee + local + ship;
+  const rate = 5.4; // жишээ ханш (демо тоо, бодит ханшаар сольж болно)
+  const totalMNT = Math.round(totalKRW * rate);
+
+  document.getElementById('qBase').textContent = '₩' + base.toLocaleString();
+  document.getElementById('qFee').textContent = '₩' + fee.toLocaleString();
+  document.getElementById('qLocal').textContent = '₩' + local.toLocaleString();
+  document.getElementById('qShip').textContent = '₩' + ship.toLocaleString();
+  document.getElementById('qTotal').textContent = '₮' + totalMNT.toLocaleString();
+  document.getElementById('quoteBox').classList.add('show');
+
+  lastQuote = { base, fee, local, ship, totalKRW, totalMNT };
+}
+
+document.getElementById('orderForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  if(!lastQuote){
+    alert("Эхлээд 'Үнийн санал харах' дарна уу.");
+    return;
+  }
+
+  const payload = {
+    timestamp: new Date().toISOString(),
+    url: document.getElementById('prodUrl').value,
+    qty: document.getElementById('qty').value,
+    priceKRW: document.getElementById('price').value,
+    name: document.getElementById('name').value,
+    phone: document.getElementById('phone').value,
+    address: document.getElementById('address').value,
+    totalMNT: lastQuote.totalMNT
+  };
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Илгээж байна...";
+
+  const okBox = document.getElementById('statusOk');
+  const errBox = document.getElementById('statusErr');
+  okBox.classList.remove('show'); errBox.classList.remove('show');
+  okBox.style.display = 'none'; errBox.style.display = 'none';
+
+  try{
+    // Google Apps Script руу no-cors горимоор илгээнэ
+    // (хариу уншиж чадахгүй ч, Sheet рүү бичигдэнэ)
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+
+    okBox.style.display = 'block';
+    document.getElementById('orderForm').reset();
+    document.getElementById('quoteBox').classList.remove('show');
+    lastQuote = null;
+  } catch(err){
+    errBox.style.display = 'block';
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Захиалга илгээх";
+  }
+});
+</script>
+
+</body>
+</html>
