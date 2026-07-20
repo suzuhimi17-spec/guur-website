@@ -176,7 +176,7 @@
   дагуу Google Sheet-ээ Apps Script-тэй холбож, deploy хийсний
   дараа гарч ирэх URL-г энд буулгана.
 */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWGxtMxZiCuMVwyO6ms9kWVBbUq_nSaCcMg4Ye6y0JJYDyslYd0cm9wMTboWoJS9cozg/exec";
+const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
 
 let lastQuote = null;
 
@@ -192,7 +192,7 @@ function getQuote(){
   const local = 3000;
   const ship = 9500 + (qty > 1 ? (qty-1) * 2500 : 0);
   const totalKRW = base + fee + local + ship;
-  const rate = 5.4; // жишээ ханш (демо тоо, бодит ханшаар сольж болно)
+  const rate = 2.4; // KRW→MNT ойролцоо ханш (2026 оны дундаж; бодит ханшаар тогтмол шинэчилж байх хэрэгтэй)
   const totalMNT = Math.round(totalKRW * rate);
 
   document.getElementById('qBase').textContent = '₩' + base.toLocaleString();
