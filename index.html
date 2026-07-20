@@ -150,7 +150,8 @@
           <div class="qrow"><span>Барааны үнэ</span><span class="mono" id="qBase">₩0</span></div>
           <div class="qrow"><span>Захиалгын хураамж (8%)</span><span class="mono" id="qFee">₩0</span></div>
           <div class="qrow"><span>Дотоод хүргэлт (KR)</span><span class="mono" id="qLocal">₩0</span></div>
-          <div class="qrow"><span>Улаанбаатар хүртэл тээвэр</span><span class="mono" id="qShip">₩0</span></div>
+          <div class="qrow"><span>Олон улсын тээвэр (KR→MN)</span><span class="mono" id="qShip">₩0</span></div>
+          <div class="qrow"><span>УБ доторх хүргэлт</span><span class="mono" id="qLocalMNT">₮5,000</span></div>
           <div class="qrow total"><span>Нийт (₮, ойролцоогоор)</span><span class="mono" id="qTotal">₮0</span></div>
 
           <div class="divider"></div>
@@ -193,12 +194,14 @@ function getQuote(){
   const ship = 9500 + (qty > 1 ? (qty-1) * 2500 : 0);
   const totalKRW = base + fee + local + ship;
   const rate = 2.4; // KRW→MNT ойролцоо ханш (2026 оны дундаж; бодит ханшаар тогтмол шинэчилж байх хэрэгтэй)
-  const totalMNT = Math.round(totalKRW * rate);
+  const ubLocalMNT = 5000; // Улаанбаатар доторх хүргэлт, тогтмол
+  const totalMNT = Math.round(totalKRW * rate) + ubLocalMNT;
 
   document.getElementById('qBase').textContent = '₩' + base.toLocaleString();
   document.getElementById('qFee').textContent = '₩' + fee.toLocaleString();
   document.getElementById('qLocal').textContent = '₩' + local.toLocaleString();
   document.getElementById('qShip').textContent = '₩' + ship.toLocaleString();
+  document.getElementById('qLocalMNT').textContent = '₮' + ubLocalMNT.toLocaleString();
   document.getElementById('qTotal').textContent = '₮' + totalMNT.toLocaleString();
   document.getElementById('quoteBox').classList.add('show');
 
