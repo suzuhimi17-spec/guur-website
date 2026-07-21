@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ГҮҮР — Солонгосоос Монгол руу</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#0E1A2E;
     --panel:#16233D;
+    --panel-2:#1C2B47;
     --gold:#D4A24C;
     --gold-soft:#E9C685;
     --red:#C43D3D;
@@ -29,24 +30,122 @@
   }
   h1,h2,h3{ font-family:'Fraunces', serif; margin:0; font-weight:600; }
   .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em; }
-  .wrap{ max-width:1040px; margin:0 auto; padding:0 28px; }
+  .wrap{ max-width:1040px; margin:0 auto; padding:0 22px; }
 
-  header{ padding:26px 0 0 0; border-bottom:1px solid var(--line); }
-  .headerRow{ display:flex; align-items:center; justify-content:space-between; padding-bottom:22px; }
+  header{ padding:24px 0 20px 0; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--ink); z-index:10; }
+  .headerRow{ display:flex; align-items:center; justify-content:space-between; }
   .logo{ display:flex; align-items:baseline; gap:10px; }
-  .logo .mark{ font-family:'Fraunces', serif; font-size:26px; font-weight:700; color:var(--gold-soft); }
-  .logo .sub{ font-size:12.5px; color:var(--muted); font-family:'IBM Plex Mono', monospace; }
+  .logo .mark{ font-family:'Fraunces', serif; font-size:24px; font-weight:700; color:var(--gold-soft); }
+  .logo .sub{ font-size:11.5px; color:var(--muted); font-family:'IBM Plex Mono', monospace; }
+  .navlink{
+    font-family:'IBM Plex Sans', sans-serif; font-size:13px; color:var(--gold-soft);
+    border:1px solid rgba(233,198,133,0.4); padding:8px 14px; border-radius:8px; cursor:pointer;
+    text-decoration:none;
+  }
 
-  .hero{ padding:56px 0 40px 0; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
-  .eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:10px; margin-bottom:18px; }
-  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--gold); display:inline-block; }
-  .hero h1{ font-size:38px; line-height:1.15; color:var(--ivory); max-width:480px; }
+  /* ---- catalog hero ---- */
+  .hero{ padding:36px 0 8px 0; text-align:center; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--gold); display:inline-flex; align-items:center; gap:8px; margin-bottom:14px;
+  }
+  .eyebrow::before, .eyebrow::after{ content:""; width:18px; height:1px; background:var(--gold); display:inline-block; }
+  .hero h1{ font-size:30px; line-height:1.2; max-width:640px; margin:0 auto; }
   .hero h1 em{ font-style:italic; color:var(--gold-soft); }
-  .hero p.lead{ margin-top:16px; color:var(--muted); font-size:15.5px; max-width:440px; }
+  .hero p{ margin:14px auto 0; color:var(--muted); font-size:14.5px; max-width:480px; }
 
-  .card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px; }
-  .card h3{ font-size:18px; color:var(--ivory); margin-bottom:4px; }
-  .card .hint{ font-size:12.5px; color:var(--muted); margin-bottom:18px; }
+  .grid{
+    margin-top:34px;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:16px;
+    padding-bottom:10px;
+  }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .card:hover{ transform:translateY(-3px); border-color:rgba(212,162,76,0.4); }
+  .art{
+    height:130px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .art svg{ width:56px; height:56px; }
+  .tag{
+    position:absolute; top:10px; left:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9.5px;
+    background:rgba(14,26,46,0.55);
+    border:1px solid rgba(233,198,133,0.4);
+    color:var(--gold-soft);
+    padding:3px 7px;
+    border-radius:20px;
+    letter-spacing:0.04em;
+  }
+  .body{ padding:14px 14px 16px; display:flex; flex-direction:column; gap:7px; flex:1; }
+  .cat{ font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; }
+  .name{ font-family:'Fraunces', serif; font-size:14.5px; font-weight:600; color:var(--ivory); line-height:1.3; }
+  .desc{ font-size:11.5px; color:var(--muted); line-height:1.45; flex:1; }
+  .priceRow{ display:flex; align-items:baseline; justify-content:space-between; margin-top:2px; }
+  .price{ font-family:'IBM Plex Mono', monospace; font-size:15px; color:var(--gold-soft); font-weight:500; }
+  .priceKRW{ font-size:10px; color:var(--muted); }
+  .cta{
+    margin-top:8px;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    background:var(--gold);
+    color:#1A140A;
+    font-weight:700;
+    font-size:12px;
+    padding:9px 10px;
+    border-radius:8px;
+    text-align:center;
+    cursor:pointer;
+    border:none;
+    width:100%;
+    font-family:'IBM Plex Sans', sans-serif;
+    animation:pulse 2.4s infinite;
+  }
+  .cta:hover{ background:var(--gold-soft); }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(212,162,76,0.45); }
+    70%{ box-shadow:0 0 0 8px rgba(212,162,76,0); }
+    100%{ box-shadow:0 0 0 0 rgba(212,162,76,0); }
+  }
+  @media (prefers-reduced-motion: reduce){ .cta{ animation:none; } }
+
+  .strip{
+    margin-top:22px;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 18px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .strip .dot{ width:8px; height:8px; border-radius:50%; background:var(--green); flex:0 0 auto; }
+  .strip p{ margin:0; font-size:12.5px; color:var(--ivory); }
+  .strip p b{ color:var(--gold-soft); }
+
+  .divider2{ border-top:1px solid var(--line); margin:44px 0 36px; }
+
+  /* ---- order section ---- */
+  .orderHead{ text-align:center; margin-bottom:26px; }
+  .orderHead h2{ font-size:24px; }
+  .orderHead p{ color:var(--muted); font-size:13.5px; margin-top:8px; }
+
+  .card2{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px; max-width:520px; margin:0 auto; }
+  .card2 h3{ font-size:18px; color:var(--ivory); margin-bottom:4px; }
+  .card2 .hint{ font-size:12.5px; color:var(--muted); margin-bottom:18px; }
   label{ display:block; font-size:12px; color:var(--muted); margin-bottom:6px; font-family:'IBM Plex Mono', monospace; }
   input[type=text], input[type=number], input[type=tel]{
     width:100%; background:var(--ink); border:1px solid var(--line); border-radius:8px;
@@ -64,7 +163,6 @@
   }
   button.primary:hover{ background:var(--gold-soft); }
   button.primary:disabled{ opacity:0.6; cursor:wait; }
-  button.primary:focus-visible{ outline:2px solid var(--ivory); outline-offset:2px; }
 
   .quote{ margin-top:18px; border-top:1px dashed var(--line); padding-top:16px; display:none; }
   .quote.show{ display:block; animation:fadeUp .4s ease; }
@@ -72,19 +170,43 @@
   .qrow{ display:flex; justify-content:space-between; font-size:13px; color:var(--muted); padding:5px 0; }
   .qrow.total{ color:var(--ivory); font-weight:600; border-top:1px solid var(--line); margin-top:6px; padding-top:11px; font-size:14.5px; }
   .qrow .mono{ color:var(--ivory); }
-
   .divider{ border-top:1px dashed var(--line); margin:18px 0; }
 
   .status{ margin-top:14px; font-size:13px; padding:10px 12px; border-radius:8px; display:none; }
   .status.ok{ display:block; background:rgba(78,154,106,0.12); border:1px solid rgba(78,154,106,0.35); color:#9FD8B4; }
   .status.err{ display:block; background:rgba(196,61,61,0.12); border:1px solid rgba(196,61,61,0.35); color:#E9A7A7; }
 
-  footer{ padding:30px 0 40px; border-top:1px solid var(--line); display:flex; justify-content:space-between; color:var(--muted); font-size:12.5px; margin-top:20px; }
+  .selectedTag{
+    display:none;
+    align-items:center;
+    gap:8px;
+    background:rgba(212,162,76,0.1);
+    border:1px solid rgba(212,162,76,0.35);
+    color:var(--gold-soft);
+    font-size:12.5px;
+    padding:8px 12px;
+    border-radius:8px;
+    margin-bottom:16px;
+  }
+  .selectedTag.show{ display:flex; }
+  .selectedTag button{
+    margin-left:auto; background:none; border:none; color:var(--muted); cursor:pointer; font-size:12px;
+    text-decoration:underline; font-family:'IBM Plex Sans', sans-serif;
+  }
 
-  @media (max-width:760px){
-    .hero{ grid-template-columns:1fr; gap:32px; padding-top:30px; }
-    .hero h1{ font-size:29px; }
+  footer{ padding:26px 0 34px; border-top:1px solid var(--line); margin-top:24px; text-align:center; color:var(--muted); font-size:12px; }
+
+  @media (max-width:900px){
+    .grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:600px){
+    .grid{ gap:12px; }
+    .hero h1{ font-size:23px; }
+    .art{ height:110px; }
+    .art svg{ width:44px; height:44px; }
+    .name{ font-size:13.5px; }
     .row2{ grid-template-columns:1fr; }
+    nav.navlink{ display:none; }
   }
 </style>
 </head>
@@ -97,24 +219,243 @@
         <span class="mark">ГҮҮР</span>
         <span class="sub">KR → MN</span>
       </div>
+      <a class="navlink" href="#order">Захиалга өгөх</a>
     </div>
   </header>
 
+  <!-- ============ CATALOG ============ -->
   <section class="hero">
-    <div>
-      <div class="eyebrow">Захиалгын маягт</div>
-      <h1>Coupang дээр олсон бараагаа <em>өөрөө буулгаад</em>, бидэнд илгээ.</h1>
-      <p class="lead">Барааны холбоос болон харсан үнээ бичээд илгээхэд, бид үнийн санал тооцоод, Улаанбаатар хүртэл хүргэнэ.</p>
+    <div class="eyebrow">Энэ сарын сонголт</div>
+    <h1>Гэр бүлдээ зориулсан, <em>Солонгосын</em> чанартай бараа.</h1>
+    <p>Сонирхсон бараанаасаа доор дар — захиалгын маягт руу шууд шилжиж, мэдээллээ бөглөөд илгээхэд л хангалттай.</p>
+  </section>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="art" style="background:linear-gradient(160deg,#1c3a2c,#0E1A2E);">
+        <span class="tag">Эрүүл мэнд</span>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="10" width="32" height="46" rx="6" fill="#E9C685" opacity="0.15"/>
+          <rect x="16" y="10" width="32" height="46" rx="6" stroke="#E9C685" stroke-width="2"/>
+          <circle cx="32" cy="26" r="7" stroke="#E9C685" stroke-width="2"/>
+          <path d="M24 40h16M24 46h10" stroke="#E9C685" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="cat">Гэдэсний эрүүл мэнд</div>
+        <div class="name">Lacto-Fit Gold Пробиотик</div>
+        <div class="desc">Гэдэс дэмжих, өдөр тутмын хэрэглээнд зориулсан Солонгосын №1 брэндийн пробиотик, 60 уут.</div>
+        <div class="priceRow">
+          <div>
+            <div class="price">₮69,600</div>
+            <div class="priceKRW">≈ 29,000₩</div>
+          </div>
+        </div>
+        <button class="cta" onclick="selectProduct('Lacto-Fit Gold Пробиотик (60 уут)', 29000)">Захиалах →</button>
+      </div>
     </div>
 
     <div class="card">
+      <div class="art" style="background:linear-gradient(160deg,#2a2440,#0E1A2E);">
+        <span class="tag">Арьс арчилгаа</span>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 12c9 6 14 14 14 22a14 14 0 1 1-28 0c0-8 5-16 14-22Z" fill="#E9C685" opacity="0.15" stroke="#E9C685" stroke-width="2"/>
+          <path d="M32 26v14M26 33h12" stroke="#E9C685" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="cat">Тонер</div>
+        <div class="name">Anua Heartleaf 77% Тонер</div>
+        <div class="desc">Арьс тайвшруулах, чийг өгөх, мэдрэг арьсанд ээлтэй, Солонгост хамгийн их зарагддаг тонерын нэг.</div>
+        <div class="priceRow">
+          <div>
+            <div class="price">₮36,000</div>
+            <div class="priceKRW">≈ 15,000₩</div>
+          </div>
+        </div>
+        <button class="cta" onclick="selectProduct('Anua Heartleaf 77% Тонер', 15000)">Захиалах →</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="art" style="background:linear-gradient(160deg,#3a2a1c,#0E1A2E);">
+        <span class="tag">Гоо сайхан</span>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="18" width="36" height="28" rx="4" fill="#E9C685" opacity="0.15" stroke="#E9C685" stroke-width="2"/>
+          <path d="M14 26h36" stroke="#E9C685" stroke-width="2"/>
+          <circle cx="24" cy="34" r="3" fill="#E9C685"/>
+          <circle cx="34" cy="34" r="3" fill="#E9C685"/>
+          <circle cx="44" cy="34" r="3" fill="#E9C685"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="cat">Маск</div>
+        <div class="name">Mediheal Уут маск (10ш)</div>
+        <div class="desc">Нүүрний чийгшүүлэх, тайвшруулах уут маск — өдөр бүр эсвэл долоо хоногт хэдэн удаа хэрэглэхэд тохиромжтой.</div>
+        <div class="priceRow">
+          <div>
+            <div class="price">₮28,800</div>
+            <div class="priceKRW">≈ 12,000₩</div>
+          </div>
+        </div>
+        <button class="cta" onclick="selectProduct('Mediheal Уут маск (10ширхэг)', 12000)">Захиалах →</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="art" style="background:linear-gradient(160deg,#1c2c3a,#0E1A2E);">
+        <span class="tag">Эрүүл мэнд</span>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="10" width="24" height="10" rx="2" fill="#E9C685" opacity="0.2" stroke="#E9C685" stroke-width="2"/>
+          <path d="M20 20l-4 30a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4l-4-30" stroke="#E9C685" stroke-width="2" fill="none"/>
+          <path d="M24 32c4 4 12 4 16 0" stroke="#E9C685" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    <div class="card">
+      <div class="art" style="background:linear-gradient(160deg,#1c2c3a,#0E1A2E);">
+        <span class="tag">Эрүүл мэнд</span>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="10" width="24" height="10" rx="2" fill="#E9C685" opacity="0.2" stroke="#E9C685" stroke-width="2"/>
+          <path d="M20 20l-4 30a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4l-4-30" stroke="#E9C685" stroke-width="2" fill="none"/>
+          <path d="M24 32c4 4 12 4 16 0" stroke="#E9C685" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="cat">Витамин</div>
+        <div class="name">Коллаген + Vitamin C стик (60ш)</div>
+        <div class="desc">Арьс, үе мөч дэмжих коллаген, өдөр бүр уухад хялбар шингэн стик хэлбэртэй.</div>
+        <div class="priceRow">
+          <div>
+            <div class="price">₮60,000</div>
+            <div class="priceKRW">≈ 25,000₩</div>
+          </div>
+        </div>
+        <button class="cta" onclick="selectProduct('Коллаген + Vitamin C стик (60ширхэг)', 25000)">Захиалах →</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="art" style="background:linear-gradient(160deg,#3a1c2a,#0E1A2E);">
+        <span class="tag">Нарны хамгаалалт</span>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="24" r="9" stroke="#E9C685" stroke-width="2" fill="#E9C685" opacity="0.15"/>
+          <path d="M32 8v4M32 36v4M14 24h4M46 24h4M19 11l3 3M42 34l3 3M45 11l-3 3M22 34l-3 3" stroke="#E9C685" stroke-width="2" stroke-linecap="round"/>
+          <rect x="20" y="44" width="24" height="10" rx="3" stroke="#E9C685" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="cat">Арьс хамгаалалт</div>
+        <div class="name">Beauty of Joseon Нарны тос</div>
+        <div class="desc">Хөнгөн, тослог биш, өдөр тутам хэрэглэхэд тохиромжтой, Солонгост хамгийн их зарагддаг SPF тос.</div>
+        <div class="priceRow">
+          <div>
+            <div class="price">₮43,200</div>
+            <div class="priceKRW">≈ 18,000₩</div>
+          </div>
+        </div>
+        <button class="cta" onclick="selectProduct('Beauty of Joseon Нарны тос (SPF50)', 18000)">Захиалах →</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="art" style="background:linear-gradient(160deg,#3a2c1c,#0E1A2E);">
+        <span class="tag">Хүнс</span>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 26c0-8 6-14 14-14s14 6 14 14" stroke="#E9C685" stroke-width="2" fill="none"/>
+          <path d="M16 26h32l-3 22a4 4 0 0 1-4 3.5H23a4 4 0 0 1-4-3.5L16 26Z" stroke="#E9C685" stroke-width="2" fill="#E9C685" opacity="0.15"/>
+          <path d="M24 33q4 4 8 0t8 0" stroke="#E9C685" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="cat">Зутан</div>
+        <div class="name">Солонгос зутангийн иж бүрдэл (5 төрөл)</div>
+        <div class="desc">Алдартай брэндүүдийн амтлаг зутангаас түүвэрлэсэн иж бүрдэл — гэр бүлдээ, зочид хүлээж авахад тохиромжтой.</div>
+        <div class="priceRow">
+          <div>
+            <div class="price">₮36,000</div>
+            <div class="priceKRW">≈ 15,000₩</div>
+          </div>
+        </div>
+        <button class="cta" onclick="selectProduct('Солонгос зутангийн иж бүрдэл (5 төрөл)', 15000)">Захиалах →</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="art" style="background:linear-gradient(160deg,#22303a,#0E1A2E);">
+        <span class="tag">Эрчүүдэд</span>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="22" y="12" width="20" height="38" rx="5" stroke="#E9C685" stroke-width="2" fill="#E9C685" opacity="0.15"/>
+          <path d="M27 22h10M27 30h10" stroke="#E9C685" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="32" cy="40" r="3" fill="#E9C685"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="cat">Арьс арчилгаа</div>
+        <div class="name">Эрэгтэйчүүдийн арьс арчилгааны иж бүрдэл</div>
+        <div class="desc">Цэвэрлэгч, тоник, тос — эрэгтэйчүүдэд зориулсан энгийн, хурдан 3 алхамт иж бүрдэл.</div>
+        <div class="priceRow">
+          <div>
+            <div class="price">₮48,000</div>
+            <div class="priceKRW">≈ 20,000₩</div>
+          </div>
+        </div>
+        <button class="cta" onclick="selectProduct('Эрэгтэйчүүдийн арьс арчилгааны иж бүрдэл', 20000)">Захиалах →</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="art" style="background:linear-gradient(160deg,#2c3a1c,#0E1A2E);">
+        <span class="tag">Хүүхдэд</span>
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="30" r="8" fill="#E9C685" opacity="0.2" stroke="#E9C685" stroke-width="2"/>
+          <circle cx="40" cy="24" r="8" fill="#E9C685" opacity="0.2" stroke="#E9C685" stroke-width="2"/>
+          <circle cx="36" cy="40" r="8" fill="#E9C685" opacity="0.2" stroke="#E9C685" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="cat">Хүүхдийн витамин</div>
+        <div class="name">Хүүхдийн витамин зайрмаг (Gummy)</div>
+        <div class="desc">Жимсний амттай, зажлан идэх витамин зайрмаг — хүүхдэд өгөхөд амархан, дуртай байдаг.</div>
+        <div class="priceRow">
+          <div>
+            <div class="price">₮52,800</div>
+            <div class="priceKRW">≈ 22,000₩</div>
+          </div>
+        </div>
+        <button class="cta" onclick="selectProduct('Хүүхдийн витамин зайрмаг (Gummy)', 22000)">Захиалах →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="strip">
+    <span class="dot"></span>
+    <p><b>Жагсаалтад байхгүй өөр зүйл хүсвэл:</b> Доорх маягтад Coupang дээрх барааныхаа холбоосыг өөрөө буулгаж захиалж болно — жагсаалтын бараагаар хязгаарлагдахгүй.</p>
+  </div>
+
+  <div class="divider2"></div>
+
+  <!-- ============ ORDER FORM ============ -->
+  <section id="order">
+    <div class="orderHead">
+      <h2>Захиалгын маягт</h2>
+      <p>Дээрх жагсаалтаас сонгосон бол мэдээлэл автоматаар бөглөгдсөн байна — эсвэл өөрийн холбоосоо буулгаж болно.</p>
+    </div>
+
+    <div class="card2">
       <h3>Захиалга өгөх</h3>
-      <div class="hint">Coupang дээрх барааны холбоос болон дэлгүүрт харагдаж буй үнийг оруулна уу</div>
+      <div class="hint">Мэдээллээ бөглөөд илгээхэд л хангалттай</div>
+
+      <div class="selectedTag" id="selectedTag">
+        <span id="selectedTagText"></span>
+        <button onclick="clearProduct()">Цуцлах</button>
+      </div>
 
       <form id="orderForm">
         <div class="field">
-          <label for="prodUrl">Барааны холбоос</label>
-          <input type="text" id="prodUrl" required placeholder="https://www.coupang.com/vp/products/...">
+          <label for="prodUrl">Барааны нэр эсвэл Coupang холбоос</label>
+          <input type="text" id="prodUrl" required placeholder="Жагсаалтаас сонгосон бол автоматаар бөглөгдөнө">
         </div>
 
         <div class="row2">
@@ -123,7 +464,7 @@
             <input type="number" id="qty" value="1" min="1" required>
           </div>
           <div class="field">
-            <label for="price">Дэлгүүрт харагдах үнэ (₩)</label>
+            <label for="price">Барааны үнэ (₩)</label>
             <input type="number" id="price" placeholder="жишээ: 38000" step="1000" required>
           </div>
         </div>
@@ -165,21 +506,39 @@
   </section>
 
   <footer>
-    <span>ГҮҮР — жишээ загвар, туршилтын хувилбар</span>
-    <span>2026</span>
+    ГҮҮР — Солонгосоос Монгол руу · Үнэ ойролцоогоор, ханшнаас хамаарч өөрчлөгдөж болно
   </footer>
 </div>
 
 <script>
 /*
   ЧУХАЛ: доорх SCRIPT_URL-г өөрийн Google Apps Script-ийн
-  "Web App" URL-ээр солино уу. Хийх заавар хамт өгсөн зааврын
-  дагуу Google Sheet-ээ Apps Script-тэй холбож, deploy хийсний
-  дараа гарч ирэх URL-г энд буулгана.
+  "Web App" URL-ээр солино уу.
 */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWGxtMxZiCuMVwyO6ms9kWVBbUq_nSaCcMg4Ye6y0JJYDyslYd0cm9wMTboWoJS9cozg/exec";
 
 let lastQuote = null;
+
+function selectProduct(name, priceKRW){
+  document.getElementById('prodUrl').value = name;
+  document.getElementById('price').value = priceKRW;
+  document.getElementById('qty').value = 1;
+
+  const tag = document.getElementById('selectedTag');
+  document.getElementById('selectedTagText').textContent = "Сонгосон бараа: " + name;
+  tag.classList.add('show');
+
+  document.getElementById('quoteBox').classList.remove('show');
+  lastQuote = null;
+
+  document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function clearProduct(){
+  document.getElementById('prodUrl').value = '';
+  document.getElementById('price').value = '';
+  document.getElementById('selectedTag').classList.remove('show');
+}
 
 function getQuote(){
   const price = parseFloat(document.getElementById('price').value) || 0;
@@ -232,12 +591,9 @@ document.getElementById('orderForm').addEventListener('submit', async function(e
 
   const okBox = document.getElementById('statusOk');
   const errBox = document.getElementById('statusErr');
-  okBox.classList.remove('show'); errBox.classList.remove('show');
   okBox.style.display = 'none'; errBox.style.display = 'none';
 
   try{
-    // Google Apps Script руу no-cors горимоор илгээнэ
-    // (хариу уншиж чадахгүй ч, Sheet рүү бичигдэнэ)
     await fetch(SCRIPT_URL, {
       method: 'POST',
       mode: 'no-cors',
@@ -248,6 +604,7 @@ document.getElementById('orderForm').addEventListener('submit', async function(e
     okBox.style.display = 'block';
     document.getElementById('orderForm').reset();
     document.getElementById('quoteBox').classList.remove('show');
+    document.getElementById('selectedTag').classList.remove('show');
     lastQuote = null;
   } catch(err){
     errBox.style.display = 'block';
